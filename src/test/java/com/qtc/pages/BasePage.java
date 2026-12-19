@@ -1,6 +1,9 @@
 package com.qtc.pages;
 import java.time.Duration;
+import java.util.List;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -9,6 +12,16 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public abstract class BasePage{
 
+
+    private static final String DEEP_HELPERS=
+            "function deepAll(r,s,out){"
+            +"r.querySelectorAll(s).forEach(e=>out.push(e));"
+            +"r.querySelectorAll('*').forEach(e=>{if(e.shadowRoot)"
+            +"{deepAll(e.shadowRoot,s,out);}});"
+            +"return out;}"
+            +"function deepVisible(s){"
+            +"return deepAll(document,s,[]).filter(e=>e.offsetWidth>0 && e.offsetHeight>0);}";
+
     protected final WebDriver driver;
     protected final WebDriverWait wait;
 
@@ -16,6 +29,7 @@ public abstract class BasePage{
     protected BasePage(WebDriver driver){
         this.driver=driver;
         this.wait=new WebDriverWait(driver,Duration.ofSeconds(30));
+        this.wait.ignoring(StaleElementReferenceException.class);
     }
 
     protected WebElement visible(By locator){
@@ -33,4 +47,31 @@ public abstract class BasePage{
     protected String textOf(By locator){
         return visible(locator).getText();
     }
+
+    private boolean runInPage(String body,Object... args){
+        Object result=((JavascriptExecutor) driver).executeScript(DEEP_HELPERS+body,args);
+        return Boolean.TRUE.equals(result);
+    }
+
+    protected void deepWaitVisible(String css){
+        wait.until(d->runInPage("return deepVisible(arguments[0]).length>0;",css));
+    }
+
+    protected void deepClick(String css){
+        wait.until(d->runInPage("const m=deepVisible(arguments[0]); if(m.length===0){return false;}"+"m[0].click(); return true;",css));
+    }
+
+    protected void deepType(String css,String text){
+        wait.until(d->runInPage(
+                "const m=deepVisible(arguments[0]); if(m.length===0){return false;}"
+                +"const el=m[0]; el.focus();"
+                +"const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;"
+                +"setter.call(el,arguments[1]);"
+                +"el.dispatchEvent(new Event('input',{bubbles:true,composed:true}));"
+                +"el.dispatchEvent(new Event('change',{bubbles:true,composed:true}));"
+                +"return true;",css,text
+        ));
+    }
+
+
 }
