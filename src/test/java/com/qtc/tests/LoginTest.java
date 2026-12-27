@@ -12,6 +12,7 @@ public class LoginTest extends BaseTest{
     public void validLoginReachesLightning(){
         LoginPage login=new LoginPage(driver).open();
         login.attemptLogin(Config.username(),Config.password());
+        login.completeVerificationIfAsked(Config.totpSecret());
         Assert.assertTrue(login.reachedLightning());
     }
 

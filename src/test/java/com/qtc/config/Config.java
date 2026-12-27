@@ -17,6 +17,10 @@ public final class Config{
         return require("SF_PASSWORD");
     }
 
+    public static String totpSecret(){
+        return require("SF_TOTP_SECRET");
+    }
+
     private static String require(String name){
         String value=System.getenv(name);
         if(value==null||value.isBlank()){
