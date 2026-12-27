@@ -3,9 +3,11 @@ import java.time.Duration;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
@@ -63,13 +65,14 @@ public abstract class BasePage{
 
     protected void deepType(String css,String text){
         wait.until(d->runInPage(
-                "const m=deepVisible(arguments[0]); if(m.length===0){return false;}"
-                +"const el=m[0]; el.focus();"
-                +"const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;"
-                +"setter.call(el,arguments[1]);"
-                +"el.dispatchEvent(new Event('input',{bubbles:true,composed:true}));"
-                +"el.dispatchEvent(new Event('change',{bubbles:true,composed:true}));"
-                +"return true;",css,text
+                "const m=deepVisible(arguments[0]);if(m.length==0){return false;}"
+                +"m[0].focus(); return true;",css
+        ));
+
+        new Actions(driver).sendKeys(text).sendKeys(Keys.TAB).perform();
+        wait.until(d->runInPage(
+                "const m=deepVisible(arguments[0]);"
+                +"return m.length>0 && m[0].value==arguments[1];",css,text
         ));
     }
 

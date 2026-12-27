@@ -13,4 +13,9 @@ public class HomePage extends BasePage{
         deepClick("a[title='Accounts']");
         return new AccountPage(driver);
     }
+
+    public ContactPage goToContacts(){
+        deepClick("a[title='Contacts']");
+        return new ContactPage(driver);
+    }
 }
