@@ -76,5 +76,12 @@ public abstract class BasePage{
         ));
     }
 
+    protected String deepText(String css){
+        return wait.until(d->{
+            Object value=((JavascriptExecutor) d).executeScript(DEEP_HELPERS+"const m=deepVisible(arguments[0]);return m.length===0?null:m[0].textContent;",css);
+            return value==null?null:value.toString();
+        });
+    }
+
 
 }

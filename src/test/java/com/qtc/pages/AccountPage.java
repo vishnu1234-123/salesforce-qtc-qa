@@ -32,4 +32,32 @@ public class AccountPage extends BasePage{
             return false;
         }
     }
+
+    public AccountPage saveEmptyAccount(){
+        deepClick("div[title='New']");
+        deepWaitVisible("input[name='Name']");
+        deepClick("button[name='SaveEdit']");
+        return this;
+    }
+
+    public String errorBannerTitle(){
+        return deepText("records-record-edit-error-header h2");
+    }
+
+    public String errorBannerFields(){
+        return deepText("records-record-edit-error ul.errorsList");
+    }
+
+    public String nameFieldMessage(){
+        return deepText("div[data-help-message][data-name='Name']");
+    }
+
+    public boolean nameFieldMarkedInvalid(){
+        try{
+            deepWaitVisible("input[name='Name'][aria-invalid='true']");
+            return true;
+        }catch (TimeoutException e){
+            return false;
+        }
+    }
 }
