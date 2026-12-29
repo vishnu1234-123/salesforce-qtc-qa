@@ -1,9 +1,7 @@
 package com.qtc.tests;
 
-import com.qtc.base.BaseTest;
-import com.qtc.config.Config;
+import com.qtc.base.AuthenticatedBaseTest;
 import com.qtc.pages.ContactPage;
-import com.qtc.pages.LoginPage;
 import com.qtc.pages.HomePage;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -11,13 +9,10 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 
-public class ContactTest extends BaseTest{
+public class ContactTest extends AuthenticatedBaseTest{
 
     @Test
     public void newContactAppearsInContactList(){
-        LoginPage login=new LoginPage(driver).open();
-        login.attemptLogin(Config.username(),Config.password());
-        Assert.assertTrue(login.reachedLightning(),"login did not reach Lightning");
 
         HomePage home=new HomePage(driver);
         ContactPage contacts=home.goToContacts();
