@@ -83,5 +83,13 @@ public abstract class BasePage{
         });
     }
 
+    public String errorBannerTitle(){
+        return deepText("records-record-edit-error-header h2");
+    }
+
+    public String errorBannerFields(){
+        return deepText("records-record-edit-error ul.errorsList");
+    }
+
 
 }

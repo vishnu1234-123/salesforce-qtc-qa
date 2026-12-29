@@ -30,4 +30,24 @@ public class ContactPage extends BasePage{
             return false;
         }
     }
+
+    public ContactPage saveEmptyContact(){
+        deepClick("button[name='NewContact']");
+        deepWaitVisible("input[name='lastName']");
+        deepClick("button[name='SaveEdit']");
+        return this;
+    }
+
+    public String lastNameFieldMessage(){
+        return deepText("div[data-help-message][data-name='lastName']");
+    }
+
+    public boolean lastNameFieldMarkedInvalid() {
+        try {
+            deepWaitVisible("input[name='lastName'][aria-invalid='true']");
+            return true;
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
+    }
 }

@@ -40,13 +40,7 @@ public class AccountPage extends BasePage{
         return this;
     }
 
-    public String errorBannerTitle(){
-        return deepText("records-record-edit-error-header h2");
-    }
 
-    public String errorBannerFields(){
-        return deepText("records-record-edit-error ul.errorsList");
-    }
 
     public String nameFieldMessage(){
         return deepText("div[data-help-message][data-name='Name']");
