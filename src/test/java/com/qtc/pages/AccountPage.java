@@ -20,8 +20,8 @@ public class AccountPage extends BasePage{
     }
 
     public boolean onRecordPage(){
-        wait.until(ExpectedConditions.urlContains("/lightning/r/Account/"));
-        return driver.getCurrentUrl().contains("/lightning/r/Account/");
+        wait.until(ExpectedConditions.urlMatches(".*/lightning/r/(Account/)?001[A-Za-z0-9]{12,15}.*"));
+        return true;
     }
 
     public boolean hasAccountLink(String accountName){

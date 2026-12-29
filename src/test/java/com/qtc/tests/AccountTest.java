@@ -1,21 +1,15 @@
 package com.qtc.tests;
-
-import com.qtc.base.BaseTest;
-import com.qtc.config.Config;
+import com.qtc.base.AuthenticatedBaseTest;
 import com.qtc.pages.AccountPage;
 import com.qtc.pages.HomePage;
-import com.qtc.pages.LoginPage;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class AccountTest extends BaseTest{
+public class AccountTest extends AuthenticatedBaseTest{
     @Test
     public void newAccountAppearsInAccountList(){
-        LoginPage login=new LoginPage(driver).open();
-        login.attemptLogin(Config.username(),Config.password());
-        Assert.assertTrue(login.reachedLightning(),"login did not reach Lightning");
 
         HomePage home=new HomePage(driver);
         AccountPage accounts=home.goToAccounts();

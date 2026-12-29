@@ -18,8 +18,8 @@ public class ContactPage extends BasePage{
     }
 
     public boolean onRecordPage(){
-        wait.until(ExpectedConditions.urlContains("/lightning/r/Contact/"));
-        return driver.getCurrentUrl().contains("/lightning/r/Contact/");
+        wait.until(ExpectedConditions.urlMatches(".*/lightning/r/(Contact/)?003[A-Za-z0-9]{12,15}.*"));
+        return true;
     }
 
     public boolean hasContactLink(String fullName){
