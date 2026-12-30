@@ -91,5 +91,10 @@ public abstract class BasePage{
         return deepText("records-record-edit-error ul.errorsList");
     }
 
+    public String deepValueNow(String css){
+        Object value=((JavascriptExecutor) driver).executeScript(DEEP_HELPERS+"const m=deepVisible(arguments[0]);return m.length===0 ? null:m[0].value;",css);
+        return value ==null ?null : value.toString();
+    }
+
 
 }
