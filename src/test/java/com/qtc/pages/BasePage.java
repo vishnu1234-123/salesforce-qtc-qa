@@ -96,5 +96,27 @@ public abstract class BasePage{
         return value ==null ?null : value.toString();
     }
 
+    protected void deepTypeKeepFocus(String css,String text){
+        wait.until(d->runInPage("const m=deepVisible(arguments[0]); if(m.length===0){return false;}m[0].focus();return true;",css));
+        new Actions(driver).sendKeys(text).perform();
+        wait.until(d->runInPage("const m=deepVisible(arguments[0]);return m.length>0 && m[0].value===arguments[1];",css,text));
+    }
+
+    protected String deepHtmlAroundTextNow(String text, int levels) {
+        Object value = ((JavascriptExecutor) driver).executeScript(
+                DEEP_HELPERS
+                        + "function up(e){return e.parentElement || (e.getRootNode() && e.getRootNode().host) || null;}"
+                        + "const t=arguments[0]; const n=arguments[1];"
+                        + "const hits=deepAll(document,'*',[]).filter(e=>e.offsetWidth>0 && e.children.length===0 && (e.textContent||'').indexOf(t)>=0);"
+                        + "if(hits.length===0){return '';}"
+                        + "let e=hits[0]; for(let i=0;i<n;i++){const p=up(e); if(!p){break;} e=p;}"
+                        + "return e.outerHTML.slice(0,4000);", text, levels);
+        return value == null ? "" : value.toString();
+    }
+
+    protected boolean deepHasVisibleWithText(String css,String text){
+        Object result=((JavascriptExecutor) driver).executeScript(DEEP_HELPERS+"return deepVisible(arguments[0]).some(e=>(e.textContent||'').indexOf(arguments[1])>=0);",css,text);
+        return Boolean.TRUE.equals(result);
+    }
 
 }

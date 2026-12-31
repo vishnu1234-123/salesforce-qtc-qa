@@ -52,4 +52,58 @@ public class OpportunityPage extends BasePage{
         }
         return new BigDecimal(digits).intValue();
     }
+
+
+    public OpportunityPage fillName(String name){
+        deepType("input[name='Name']",name);
+        return this;
+    }
+
+    public OpportunityPage fillCloseDate(String date){
+        deepType("input[name='CloseDate']",date);
+        return this;
+    }
+
+    public OpportunityPage selectAccount(String accountName){
+        String box="input[role='combobox'][placeholder*='Search Accounts']";
+        deepClick(box);
+        deepTypeKeepFocus(box,accountName);
+        deepClick("lightning-base-combobox-formatted-text[title='"+accountName+"']");
+        return this;
+    }
+
+    public OpportunityPage save(){
+        deepClick("button[name='SaveEdit']");
+        return this;
+    }
+
+    public boolean onRecordPage() {
+        wait.until(org.openqa.selenium.support.ui.ExpectedConditions.urlMatches(
+                ".*/lightning/r/(Opportunity/)?006[A-Za-z0-9]{12,15}.*"));
+        return true;
+    }
+
+    public boolean showsText(String text){
+        try{
+            wait.until(d->!deepHtmlAroundTextNow(text,0).isEmpty());
+            return true;
+        }catch(TimeoutException e){
+            return false;
+        }
+    }
+
+    public boolean showsAccountLink(String accountName){
+        try{
+            wait.until(d->deepHasVisibleWithText("records-hoverable-link",accountName));
+            return true;
+        }catch(TimeoutException e){
+            return false;
+        }
+    }
+
+    public String debugHtmlAround(String text,int levels){
+        wait.until(d->!deepHtmlAroundTextNow(text,0).isEmpty());
+        return deepHtmlAroundTextNow(text,levels);
+    }
+
 }
